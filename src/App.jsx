@@ -21,7 +21,7 @@ import L from 'leaflet';
 // Shared, data-driven building blocks (identical copies live in both dashboard repos)
 import { SectionCard, SkipLink, DataStamp, fmtDate } from './shared/ui.jsx';
 import { ACTIVE_PARTNERS, LISTED_PARTNERS, METRICS, partnersMeta, networkStats } from './shared/data.js';
-import { NewsFeed, DocumentsSection, RelatedLinks, NetworkSummary, MapSection, ContactsSection } from './shared/sections.jsx';
+import { NewsFeed, DocumentsSection, RelatedLinks, NetworkSummary, DeviceRegisterSection, MapSection, ContactsSection } from './shared/sections.jsx';
 import { PdfCard, ProjectPublications, BackToTop, AnnouncementBanner, TableOfContents, ProjectCountdown, PicturingTheProblem, ProjectTimeline } from './shared/common.jsx';
 
 // Fix for default marker icons in react-leaflet
@@ -1820,7 +1820,7 @@ const ProjectPartnerDashboard = () => {
               <dl className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                 {[
                   [stats.signedPartners, 'Partner organizations'],
-                  [stats.deployedDevices, 'Spectrometers deployed'],
+                  [stats.deployedDevices, 'Spectrometers built and allocated'],
                   [stats.provinces.length, 'Provinces'],
                   [METRICS.totals.pocAllTime.toLocaleString(), 'Point-of-care scans at partner sites'],
                 ].map(([v, l]) => (
@@ -1850,8 +1850,8 @@ const ProjectPartnerDashboard = () => {
             <p className="text-xs text-gray-500 mt-2 text-right">Source: <a href="https://www.canada.ca/en/health-canada/services/substance-use/canadian-drugs-substances-strategy/funding/substance-use-addictions-program/active-projects.html" target="_blank" rel="noopener noreferrer" className="text-purple-700 hover:underline">Health Canada SUAP Active Projects</a> (Phase 2 as amended, Amending Agreement #1)</p>
           </div>
           <div className="mt-6">
-            <p className="text-gray-800 leading-relaxed">As of <strong>{todayFormatted}</strong>, Phase #2 <em>"Leading the Way: PWLLE at the Forefront of Drug-Checking Initiatives"</em>, funded through Health Canada's Substance Use and Addictions Program (<a href="https://www.canada.ca/en/health-canada/services/substance-use/canadian-drugs-substances-strategy/funding/substance-use-addictions-program.html" target="_blank" rel="noopener noreferrer" className="text-purple-700 hover:text-purple-900 underline">SUAP</a>), has <strong>{stats.signedPartners} partner organizations</strong> under signed agreements in <strong>{stats.provinces.length} provinces</strong>, with <strong>{stats.deployedDevices} spectrometers</strong> deployed at {stats.activeSites - 1} partner sites plus Western's laboratory{stats.plannedSites > 0 && <> and {stats.plannedSites} more allocated for installation in December 2026</>}{stats.onboarding > 0 && <>; {stats.onboarding} further organization{stats.onboarding === 1 ? ' is' : 's are'} completing onboarding</>}.</p>
-            <p className="text-gray-800 leading-relaxed mt-4">The project plan is a network of <strong>{stats.plannedDevicesTotal} spectrometers</strong> by project completion on March 31, 2028. {stats.allocatedDevices} of the {stats.plannedDevicesTotal} are allocated today: {stats.deployedDevices} in service{stats.plannedInstallDevices > 0 && <>, {stats.plannedInstallDevices} being built for the sites installing in December 2026</>}{stats.allocatedUnplaced > 0 && <> and {stats.allocatedUnplaced} in hand awaiting placement</>}; {stats.devicesToAssign} remain{stats.devicesToAssign === 1 ? 's' : ''} to be assigned.</p>
+            <p className="text-gray-800 leading-relaxed">As of <strong>{todayFormatted}</strong>, Phase #2 <em>"Leading the Way: PWLLE at the Forefront of Drug-Checking Initiatives"</em>, funded through Health Canada's Substance Use and Addictions Program (<a href="https://www.canada.ca/en/health-canada/services/substance-use/canadian-drugs-substances-strategy/funding/substance-use-addictions-program.html" target="_blank" rel="noopener noreferrer" className="text-purple-700 hover:text-purple-900 underline">SUAP</a>), has <strong>{stats.signedPartners} partner organizations</strong> under signed agreements in <strong>{stats.provinces.length} provinces</strong>, with <strong>{stats.deployedDevices} spectrometers</strong> built and allocated to {stats.activeSites - 1} partner sites and Western's laboratory{stats.plannedSites > 0 && <> and {stats.plannedInstallDevices} more in assembly for the {stats.plannedSites} sites installing in December 2026</>}{stats.onboarding > 0 && <>; {stats.onboarding} further organization{stats.onboarding === 1 ? ' is' : 's are'} completing onboarding</>}.</p>
+            <p className="text-gray-800 leading-relaxed mt-4">The project plan is a network of <strong>{stats.plannedDevicesTotal} spectrometers</strong> by project completion on March 31, 2028, each with its own number in the device register. {stats.deployedDevices} are built and allocated to a site, {stats.inAssemblyDevices} {stats.inAssemblyDevices === 1 ? 'is' : 'are'} in assembly and {stats.toBuildDevices} {stats.toBuildDevices === 1 ? 'is' : 'are'} to be built{stats.approvalPendingDevices > 0 && <>; {stats.approvalPendingDevices} more {stats.approvalPendingDevices === 1 ? 'is' : 'are'} pending final approval</>}. The list by site is under <a href="#devices" className="text-purple-700 hover:text-purple-900 underline">Spectrometers by Site</a>.</p>
             <p className="text-gray-800 leading-relaxed mt-4">For those of you undergoing any sort of Exemption 56 related application, renewal, transfer or likewise process, please let Cameron know if he can be of any ongoing assistance at any time.</p>
             <div className="mt-4 bg-yellow-50 border-4 border-yellow-400 rounded-xl p-4" role="note">
               <p className="text-yellow-900 font-black text-lg leading-snug"><AlertTriangle size={22} className="inline-block mr-2 -mt-1" aria-hidden="true" />Please send Cameron copies of all Exemption-related approval documents, notices, or likewise as soon as possible, subsequent to receipt. Thank you kindly.</p>
@@ -1908,6 +1908,7 @@ const ProjectPartnerDashboard = () => {
       </div>
       <div className="p-6 space-y-6">
         <NetworkSummary expandedDefault />
+        <DeviceRegisterSection />
         <PdfCard id="onboarding" title="Informational Onboarding Document" url="https://partners.uwo-drugchecking.ca/Informational-Onboarding-Document.pdf" printable summary="Prospective-partner onboarding document (Apr 2026): how the network works, what a site receives, and the steps from agreement to first scan." />
         <PicturingTheProblem />
         <ProjectTimeline />

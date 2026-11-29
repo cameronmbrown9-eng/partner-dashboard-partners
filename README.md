@@ -8,7 +8,7 @@ Everything the page shows comes from `src/data/*.json`. Nothing is hard-coded in
 
 | File | Contents | How it changes |
 |---|---|---|
-| `partners.json` | one record per organization: address, contacts, devices, exemption types, `status` (`active`, `planned-install`, `onboarding`, `closed`), notes | edit by hand |
+| `partners.json` | one record per organization: address, contacts, devices, exemption types, `status` (`active`, `planned-install`, `onboarding`, `closed`), notes; and `deviceRegister`, one row per planned spectrometer, numbered 1 to 29 (the Spectrometers by Site section and the device counts read it) | edit by hand; `deviceRegister` and the per-site device lists mirror the device count and location table in `HealthCan-UWO` and change with it |
 | `news.json` | news items, newest first, with a `tag` (Network, Regulatory, Research, Training) | add an item at the top |
 | `training_sessions.json` | the DCP training tracker rows (shown on the research dashboard only) | mirror the tracker spreadsheet |
 | `exemptions.json` | one row per exemption letter (used by the research dashboard) | mirror `HealthCan-UWO/Legal & Regulatory` |
